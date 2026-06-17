@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviator Demo</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+        }
+
+        h1 {
+            color: gold;
+        }
+
+        #multiplier {
+            font-size: 50px;
+            margin: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        .crash {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>✈️ Aviator Demo</h1>
+    <div id="multiplier">1.00x</div>
+    <button onclick="startGame()">Start Round</button>
+
+    <script>
+        let gameRunning = false;
+
+        function startGame() {
+            if (gameRunning) return;
+
+            gameRunning = true;
+            let multiplier = 1.00;
+            const display = document.getElementById("multiplier");
+            display.classList.remove("crash");
+
+            const interval = setInterval(() => {
+                multiplier += 0.05;
+                display.innerText = multiplier.toFixed(2) + "x";
+
+                if (Math.random() < 0.02) {
+                    clearInterval(interval);
+                    display.innerText = "CRASHED at " + multiplier.toFixed(2) + "x";
+                    display.classList.add("crash");
+                    gameRunning = false;
+                }
+            }, 100);
+        }
+    </script>
+
+</head>
+<body>
+    
+</body>
+</html>
